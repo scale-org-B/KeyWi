@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: feed
+  config:
+    import: configserver:http://localhost:8888
+  cloud:
+    bus:
+      enabled: true
+      refresh:
+        enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh,busrefresh
+  endpoint:
+    health:
+      show-details: never
